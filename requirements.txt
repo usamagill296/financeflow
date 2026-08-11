@@ -1,0 +1,12 @@
+kafka-python==2.0.2
+pandas==2.2.0
+boto3==1.28.0
+requests==2.31.0
+faker==19.3.0
+python-dotenv==1.0.0
+great-expectations==0.18.0
+pyspark==3.5.0
+dbt-core==1.7.0
+dbt-redshift==1.7.0
+sqlalchemy==2.0.0
+psycopg2-binary==2.9.9
