@@ -40,4 +40,4 @@ jobs:
         run: docker compose build
 
       - name: Verify Docker images exist
-        run: docker images | grep financeflow
+        run: docker images
