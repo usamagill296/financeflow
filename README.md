@@ -165,7 +165,44 @@ cd airflow
 docker-compose up -d
 # Access at http://localhost:8090
 ```
+markdown
+## Docker Containerization
 
+The entire pipeline runs with a single command:
+
+```bash
+docker-compose up
+```
+
+### Services Started Automatically:
+| Service | Container | Port |
+|---------|-----------|------|
+| Zookeeper | financeflow-zookeeper | 2181 |
+| Kafka | financeflow-kafka | 9092 |
+| Producer | financeflow-producer | - |
+| Consumer | financeflow-consumer | - |
+
+### Startup Order:
+
+Zookeeper (health check) → Kafka (health check) → Producer + Consumer
+
+
+All services use health checks ensuring each component is truly ready before dependents start.
+
+## CI/CD Pipeline
+
+Every code push triggers automated checks via GitHub Actions:
+
+Push to GitHub
+↓
+Install Python dependencies
+↓
+Validate syntax — producer, consumer, config, DAG
+↓
+Build Docker images
+↓
+✅ Green = ready to deploy
+❌ Red = fix before merging
 ---
 
 ## Sample Output
