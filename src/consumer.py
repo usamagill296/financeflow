@@ -31,7 +31,7 @@ def create_consumer():
                 bootstrap_servers=KAFKA_BOOTSTRAP_SERVERS,
                 auto_offset_reset='earliest',
                 value_deserializer=lambda x: json.loads(x.decode('utf-8')),
-                group_id='financeflow-consumer-group'
+                group_id='financeflow-consumer-group-v2'
             )
             print("✅ Connected to Kafka successfully!")
             return consumer
@@ -169,6 +169,7 @@ def run_consumer():
     Main function — reads from Kafka and processes transactions
     """
     print("🚀 Starting FinanceFlow Transaction Consumer...")
+    print(f"Connecting to Kafka at: {KAFKA_BOOTSTRAP_SERVERS}")
     print(f"📡 Reading from Kafka: {KAFKA_BOOTSTRAP_SERVERS}")
     print(f"📨 Topic: {KAFKA_TOPIC_TRANSACTIONS}")
     print(f"📦 Batch size: {BATCH_SIZE}")
